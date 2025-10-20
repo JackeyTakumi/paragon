@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# 数据文件
+data/videos/*.mp4
+data/videos/*.avi
+data/faces/*.jpg
+data/faces/*.png
+data/logs/*.log
+*.db
+*.sqlite
+*.index
+*.metadata
+
+# 模型文件
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# 临时文件
+*.tmp
+*.temp
+.cache/

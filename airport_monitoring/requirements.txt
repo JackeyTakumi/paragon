@@ -1,0 +1,43 @@
+# 核心依赖
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+pillow>=10.0.0
+
+# YOLOv8
+ultralytics>=8.0.0
+
+# DeepSORT
+filterpy>=1.4.5
+scikit-learn>=1.3.0
+scipy>=1.10.0
+
+# 人脸识别
+insightface>=0.7.3
+onnxruntime>=1.15.0  # 或 onnxruntime-gpu
+retinaface-pytorch>=0.0.1
+
+# 向量检索
+faiss-cpu>=1.7.4  # 或 faiss-gpu
+
+# 数据处理
+pandas>=2.0.0
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# Web服务 (可选)
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-multipart>=0.0.6
+
+# 数据库
+sqlalchemy>=2.0.0
+
+# 工具库
+loguru>=0.7.0
+python-dotenv>=1.0.0
+
+# 可视化
+matplotlib>=3.7.0
+seaborn>=0.12.0
