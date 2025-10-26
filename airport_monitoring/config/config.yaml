@@ -1,0 +1,109 @@
+# 机场监控系统配置文件
+
+# 排队检测配置
+queue_detection:
+  # 视频源配置
+  video_source: "data/videos/queue_test.mp4"  # 支持视频文件或摄像头ID (0, 1, 2...)
+  
+  # YOLOv8模型配置
+  yolo_model: "yolov8n.pt"  # 模型文件: yolov8n/s/m/l/x
+  confidence_threshold: 0.5  # 检测置信度阈值
+  iou_threshold: 0.45        # NMS IOU阈值
+  
+  # DeepSORT追踪配置
+  max_age: 30               # 最大消失帧数
+  min_hits: 3               # 最小连续检测次数
+  iou_threshold: 0.3        # 追踪IOU阈值
+  
+  # ROI区域配置 (归一化坐标 0-1)
+  roi_areas:
+    - name: "安检排队区"
+      points: [[0.2, 0.3], [0.8, 0.3], [0.8, 0.8], [0.2, 0.8]]
+      enabled: true
+  
+  # 排队行为判定
+  queue_behavior:
+    speed_threshold: 0.5    # 速度阈值 (像素/帧)
+    min_stay_time: 2.0      # 最小停留时间(秒)
+    direction_tolerance: 0.8  # 方向一致性阈值
+  
+  # 告警配置
+  alert:
+    duration_threshold: 480  # 排队时长阈值(秒) - 8分钟
+    enable_sound: false      # 声音告警
+    enable_visual: true      # 视觉告警
+  
+  # 显示配置
+  display:
+    show_video: true        # 显示实时视频
+    show_roi: true          # 显示ROI区域
+    show_tracks: true       # 显示追踪轨迹
+    save_video: false       # 保存结果视频
+    output_path: "data/videos/output_queue.mp4"
+
+# 人脸识别配置
+face_recognition:
+  # 视频源配置
+  video_source: "data/videos/face_test.mp4"  # 支持视频文件或摄像头ID
+  
+  # RetinaFace检测配置
+  face_detector:
+    model_name: "retinaface"  # 检测器名称
+    confidence_threshold: 0.9  # 检测置信度
+    nms_threshold: 0.4        # NMS阈值
+    
+  # 人脸质量过滤
+  quality_filter:
+    min_face_size: 80        # 最小人脸尺寸(像素)
+    max_angle: 45            # 最大角度(度)
+    min_clarity: 30          # 最小清晰度(Laplacian方差)
+    enable_blur_check: true  # 启用模糊检测
+  
+  # ArcFace特征提取
+  face_encoder:
+    model_name: "arcface_r100_v1"  # 模型名称
+    feature_dim: 512         # 特征维度
+    
+  # Faiss检索配置
+  face_database:
+    index_type: "Flat"       # 索引类型: Flat/IVF
+    metric: "cosine"         # 距离度量: cosine/euclidean
+    max_faces: 100000        # 最大人脸数量
+    
+  # 检索配置
+  search:
+    similarity_threshold: 0.6  # 相似度阈值
+    top_k: 10                  # 返回Top-K结果
+    
+  # 抓拍配置
+  capture:
+    capture_interval: 5       # 抓拍间隔(秒)
+    save_faces: true          # 保存人脸图片
+    face_dir: "data/faces"    # 人脸保存目录
+    
+  # 显示配置
+  display:
+    show_video: true          # 显示实时视频
+    show_landmarks: true      # 显示关键点
+    show_quality: true        # 显示质量信息
+    save_video: false         # 保存结果视频
+    output_path: "data/videos/output_face.mp4"
+
+# 系统配置
+system:
+  # 设备配置
+  device: "cuda"  # cuda / cpu
+  num_threads: 4  # CPU线程数
+  
+  # 性能配置
+  batch_size: 1   # 批处理大小
+  use_fp16: false # 使用FP16推理
+  
+  # 日志配置
+  log_level: "INFO"  # DEBUG/INFO/WARNING/ERROR
+  log_file: "data/logs/system.log"
+  
+  # 数据库配置
+  database:
+    type: "sqlite"  # sqlite/mysql
+    path: "data/airport_monitoring.db"
