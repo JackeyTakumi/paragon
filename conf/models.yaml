@@ -1,0 +1,45 @@
+# 模型配置文件
+# YOLO模型选择和参数设置
+
+# 可用模型列表
+available_models:
+  yolov8n:
+    name: "yolov8n.pt"
+    size: "6MB"
+    speed: "⚡⚡⚡⚡⚡"
+    accuracy: "⭐⭐⭐"
+    description: "最快模型，适合实时处理"
+    
+  yolov8s:
+    name: "yolov8s.pt"
+    size: "22MB"
+    speed: "⚡⚡⚡⚡"
+    accuracy: "⭐⭐⭐⭐"
+    description: "平衡模型，推荐使用"
+    
+  yolov8m:
+    name: "yolov8m.pt"
+    size: "50MB"
+    speed: "⚡⚡⚡"
+    accuracy: "⭐⭐⭐⭐"
+    description: "高精度模型，适合高质量输出"
+    
+  yolov8l:
+    name: "yolov8l.pt"
+    size: "87MB"
+    speed: "⚡⚡"
+    accuracy: "⭐⭐⭐⭐⭐"
+    description: "最高精度模型，适合研究用途"
+
+# 默认模型
+default_model: "yolov8n"
+
+# 模型路径设置
+paths:
+  models_dir: "models"
+  download_dir: "models"
+
+# 模型下载设置
+download:
+  auto_download: true
+  verify_checksum: true

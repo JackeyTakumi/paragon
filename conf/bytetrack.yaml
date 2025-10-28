@@ -1,0 +1,18 @@
+# ByteTrack配置文件
+# 用于人物跟踪的ByteTrack参数设置
+
+# 跟踪器类型
+tracker_type: bytetrack
+
+# ByteTrack核心参数
+track_thresh: 0.5      # 跟踪阈值 (0.1-1.0)
+track_buffer: 30       # 跟踪缓冲区大小 (10-100)
+match_thresh: 0.8      # 匹配阈值 (0.1-1.0)
+frame_rate: 30         # 视频帧率 (10-60)
+
+# 其他ByteTrack参数
+proximity_thresh: 0.5   # 邻近阈值
+appearance_thresh: 0.25 # 外观阈值
+new_track_thresh: 0.6   # 新轨迹阈值
+high_thresh: 0.6        # 高置信度阈值
+low_thresh: 0.1         # 低置信度阈值

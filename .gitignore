@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# YOLO Models (keep small models, ignore large ones)
+models/*.onnx
+models/*.engine
+# Keep yolov8n.pt as it's small and useful for testing
+# models/*.pt
+
+# Output files
+output/
+*.mp4
+*.avi
+*.mov
+
+# Data files (except for tracking)
+data/*.mp4
+data/*.avi
+data/*.mov
+
+# CSV output
+*.csv
+
+# Temporary files
+temp-audio.m4a
+runs/
+bytetrack_custom.yaml
+

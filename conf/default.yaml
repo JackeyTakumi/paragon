@@ -1,0 +1,45 @@
+# 默认配置文件
+# 人物检测和跟踪系统默认参数
+
+# 基本设置
+project_name: "paragon"
+version: "0.1.0"
+
+# 输入输出路径
+input:
+  video: "data/demo_1min.mp4"
+  models_dir: "models"
+
+output:
+  video: "output/tracked_video.mp4"
+  csv: "output/tracking_results.csv"
+
+# 模型设置
+model:
+  name: "yolov8n.pt"
+  conf_threshold: 0.3
+  iou_threshold: 0.5
+
+# ByteTrack设置
+bytetrack:
+  track_thresh: 0.5
+  track_buffer: 30
+  match_thresh: 0.8
+  frame_rate: 30
+
+# 调试设置
+debug:
+  enabled: false
+  verbose: false
+
+# 视频处理设置
+video:
+  classes: [0]  # 只检测人
+  persist: true
+  verbose: false
+
+# 抽帧设置
+frame_skip:
+  enabled: true
+  interval: 5  # 5抽1，即每5帧检测1次
+  description: "抽帧检测可以大幅提升处理效率"

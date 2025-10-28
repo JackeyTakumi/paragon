@@ -1,0 +1,86 @@
+# 场景配置文件
+# 不同场景的优化参数设置
+
+# 密集人群场景
+crowd:
+  name: "密集人群场景"
+  description: "适用于人群密集、遮挡频繁的场景"
+  model: "yolov8s"
+  conf_threshold: 0.3
+  iou_threshold: 0.3
+  frame_skip: 3  # 3抽1，密集场景需要更频繁检测
+  bytetrack:
+    track_thresh: 0.3
+    track_buffer: 50
+    match_thresh: 0.6
+    frame_rate: 30
+
+# 稀疏场景
+sparse:
+  name: "稀疏场景"
+  description: "适用于目标较少、场景简单的环境"
+  model: "yolov8m"
+  conf_threshold: 0.5
+  iou_threshold: 0.5
+  frame_skip: 8  # 8抽1，稀疏场景可以更少检测
+  bytetrack:
+    track_thresh: 0.7
+    track_buffer: 20
+    match_thresh: 0.8
+    frame_rate: 30
+
+# 快速运动场景
+fast_motion:
+  name: "快速运动场景"
+  description: "适用于目标快速移动的场景"
+  model: "yolov8s"
+  conf_threshold: 0.4
+  iou_threshold: 0.4
+  frame_skip: 2  # 2抽1，快速运动需要更频繁检测
+  bytetrack:
+    track_thresh: 0.4
+    track_buffer: 40
+    match_thresh: 0.5
+    frame_rate: 60
+
+# 遮挡频繁场景
+occlusion:
+  name: "遮挡频繁场景"
+  description: "适用于目标经常被遮挡的场景"
+  model: "yolov8m"
+  conf_threshold: 0.3
+  iou_threshold: 0.4
+  frame_skip: 4  # 4抽1，遮挡场景需要适中检测频率
+  bytetrack:
+    track_thresh: 0.3
+    track_buffer: 80
+    match_thresh: 0.7
+    frame_rate: 30
+
+# 实时处理场景
+realtime:
+  name: "实时处理场景"
+  description: "适用于需要实时处理的场景"
+  model: "yolov8n"
+  conf_threshold: 0.4
+  iou_threshold: 0.5
+  frame_skip: 10  # 10抽1，实时处理需要最高效率
+  bytetrack:
+    track_thresh: 0.5
+    track_buffer: 20
+    match_thresh: 0.8
+    frame_rate: 30
+
+# 高精度场景
+high_accuracy:
+  name: "高精度场景"
+  description: "适用于需要高精度跟踪的场景"
+  model: "yolov8l"
+  conf_threshold: 0.6
+  iou_threshold: 0.6
+  frame_skip: 1  # 1抽1，高精度场景每帧都检测
+  bytetrack:
+    track_thresh: 0.7
+    track_buffer: 60
+    match_thresh: 0.9
+    frame_rate: 30

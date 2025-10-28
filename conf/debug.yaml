@@ -1,0 +1,42 @@
+# 调试配置文件
+# 调试和诊断相关设置
+
+# 调试模式设置
+debug:
+  enabled: false
+  verbose: false
+  show_frames: false
+  save_debug_images: false
+  
+# 检测统计设置
+detection_stats:
+  enabled: true
+  show_confidence_distribution: true
+  show_detection_rate: true
+  show_optimization_suggestions: true
+  
+# 输出设置
+output:
+  show_progress: true
+  progress_interval: 30  # 每30帧显示一次进度
+  show_detection_info: false
+  show_tracking_info: false
+  
+# 性能监控
+performance:
+  monitor_fps: false
+  monitor_memory: false
+  benchmark_mode: false
+  
+# 日志设置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  save_logs: false
+  log_file: "logs/tracking.log"
+  
+# 诊断设置
+diagnostics:
+  check_model_loading: true
+  check_video_format: true
+  check_output_paths: true
+  validate_parameters: true

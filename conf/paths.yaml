@@ -1,0 +1,38 @@
+# 路径配置文件
+# 项目中的各种路径设置
+
+# 输入路径
+input:
+  video_dir: "data"
+  default_video: "data/demo_1min.mp4"
+  models_dir: "models"
+  
+# 输出路径
+output:
+  video_dir: "output"
+  csv_dir: "output"
+  default_video: "output/tracked_video.mp4"
+  default_csv: "output/tracking_results.csv"
+  
+# 配置文件路径
+config:
+  conf_dir: "conf"
+  default_config: "conf/default.yaml"
+  bytetrack_config: "conf/bytetrack.yaml"
+  models_config: "conf/models.yaml"
+  scenarios_config: "conf/scenarios.yaml"
+  
+# 脚本路径
+scripts:
+  video_editor: "scripts/video_editor.py"
+  model_manager: "scripts/model_manager.py"
+  
+# 文档路径
+docs:
+  guides_dir: "guides"
+  readme: "README.md"
+  
+# 临时文件路径
+temp:
+  bytetrack_config: "bytetrack_custom.yaml"
+  temp_dir: "temp"
